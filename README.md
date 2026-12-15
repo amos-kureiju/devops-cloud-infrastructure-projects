@@ -1,93 +1,139 @@
-# Real-World DevOps Projects For Learning
+# DevOps Cloud Infrastructure & Automation Projects
 
-DevOps Real World Projects for Aspiring DevOps Engineers [Beginner to Advanced]
+Koleksi implementasi infrastruktur *cloud-native*, observabilitas sistem, keamanan CI/CD tanpa kredensial statis, jaringan DNS privat, modularitas *Infrastructure as Code* (IaC), serta *pipeline* pembangunan *Golden AMI* pada ekosistem **Amazon Web Services (AWS)** dan **Docker**.
 
-## Hit the Star! ⭐
-If you are planning to use this repo for learning, please hit the star. Thanks!
+- **Penyusun**: Amos Baringbing
+- **Institusi**: Institut Teknologi Del
+- **Direktori Laporan Lengkap**: [`Dokumen_Laporan_Praktikum_DevOps/`](./Dokumen_Laporan_Praktikum_DevOps)
 
-## Table of Contents
+---
 
-* [Kubernetes Certification Voucher](#kubernetes-certification-voucher-upto-38-off-)
-* [Real-World DevOps Projects](#real-world-devops-projects)
-* [Practice on Real Cloud Platforms Using Free Credits](#practice-on-real-cloud-platforms-using-free-credits)
-* [DevOps Project Videos](#devops-project-videos)
+## Daftar Isi
 
+- [Dokumen Laporan Teknis (Word & PDF)](#dokumen-laporan-teknis-word--pdf)
+- [Dokumentasi Visual & Ringkasan Praktikum](#dokumentasi-visual--ringkasan-praktikum)
+  - [1. Proyek 04 — Prometheus Observability Stack](#1-proyek-04--prometheus-observability-stack)
+  - [2. Proyek 08 — Amazon EKS Fargate App Deployment](#2-proyek-08--amazon-eks-fargate-app-deployment)
+  - [3. Proyek 09 — GitHub Actions OIDC AWS Integration](#3-proyek-09--github-actions-oidc-aws-integration)
+  - [4. Proyek 10 — AWS Route 53 Private Hosted Zone](#4-proyek-10--aws-route-53-private-hosted-zone)
+  - [5. Modul Generic Infra Code — Reusable AWS EC2 Terraform Module](#5-modul-generic-infra-code--reusable-aws-ec2-terraform-module)
+  - [6. Modul Platform Tools — Golden AWS AMI Pipeline (Packer & Ansible)](#6-modul-platform-tools--golden-aws-ami-pipeline-packer--ansible)
+- [Daftar Direktori Proyek Lengkap](#daftar-direktori-proyek-lengkap)
 
-## Kubernetes Certification Voucher (UpTo 40% OFF) 🎉
-If you are learning DevOps in 2026, building projects is important. But validating your skills with industry-recognized certifications is also important.
+---
 
-Especially in today’s IT market where companies are looking for engineers who can actually work with Kubernetes, cloud-native tooling, automation, observability, and platform engineering.
+## Dokumen Laporan Teknis (Word & PDF)
 
-Certifications like CKA, CKAD, CKS, KCNA, and KCSA help you:
+Seluruh modul praktikum telah didokumentasikan secara mendalam menggunakan standar tata letak A4 (margin 4-3-4-3 cm, *Times New Roman* 12 pt, spasi 1,5, Daftar Isi, Daftar Tabel, dan Daftar Gambar otomatis) pada folder [`Dokumen_Laporan_Praktikum_DevOps`](./Dokumen_Laporan_Praktikum_DevOps):
 
-- Build strong Kubernetes fundamentals
-- Follow a structured learning path
-- Gain confidence with real-world concepts
-- Stand out during interviews
-- Validate your hands-on Kubernetes skills
+| Modul | Dokumen Word (`.docx`) | Dokumen PDF (`.pdf`) | Halaman |
+| :--- | :--- | :--- | :---: |
+| **Kompilasi Gabungan (Semua 6 Lab)** | [Dokumen Gabungan (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Dokumen%20Gabungan%20-%20Kompilasi%20Lengkap%20Modul%20Praktikum%20DevOps%20(Amos%20Baringbing).docx) | [Dokumen Gabungan (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Dokumen%20Gabungan%20-%20Kompilasi%20Lengkap%20Modul%20Praktikum%20DevOps%20(Amos%20Baringbing).pdf) | 190 |
+| **Modul 01 — Proyek 04 Prometheus** | [Modul 01 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2001%20-%20Proyek%2004%20Prometheus%20Observability%20Stack.docx) | [Modul 01 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2001%20-%20Proyek%2004%20Prometheus%20Observability%20Stack.pdf) | 44 |
+| **Modul 02 — Proyek 08 EKS Fargate** | [Modul 02 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2002%20-%20Proyek%2008%20Amazon%20EKS%20Fargate%20App%20Deployment.docx) | [Modul 02 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2002%20-%20Proyek%2008%20Amazon%20EKS%20Fargate%20App%20Deployment.pdf) | 36 |
+| **Modul 03 — Proyek 09 GitHub OIDC** | [Modul 03 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2003%20-%20Proyek%2009%20GitHub%20Actions%20OIDC%20AWS%20Integration.docx) | [Modul 03 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2003%20-%20Proyek%2009%20GitHub%20Actions%20OIDC%20AWS%20Integration.pdf) | 32 |
+| **Modul 04 — Proyek 10 Route 53** | [Modul 04 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2004%20-%20Proyek%2010%20AWS%20Route%2053%20Private%20Hosted%20Zone.docx) | [Modul 04 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2004%20-%20Proyek%2010%20AWS%20Route%2053%20Private%20Hosted%20Zone.pdf) | 30 |
+| **Modul 05 — Generic Infra EC2** | [Modul 05 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2005%20-%20Generic%20Infra%20Code%20Reusable%20AWS%20EC2%20Terraform%20Module.docx) | [Modul 05 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2005%20-%20Generic%20Infra%20Code%20Reusable%20AWS%20EC2%20Terraform%20Module.pdf) | 29 |
+| **Modul 06 — Platform Tools AMI** | [Modul 06 (.docx)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2006%20-%20Platform%20Tools%20Golden%20AWS%20AMI%20Pipeline%20Packer%20Ansible.docx) | [Modul 06 (.pdf)](./Dokumen_Laporan_Praktikum_DevOps/Modul%2006%20-%20Platform%20Tools%20Golden%20AWS%20AMI%20Pipeline%20Packer%20Ansible.pdf) | 40 |
 
-If you are preparing for Kubernetes certifications, these voucher codes can help you save money on exam registrations.
+---
 
-CKA, CKAD, CKS, KCNA etc.. aspirants can **save 40%** today
+## Dokumentasi Visual & Ringkasan Praktikum
 
-> [!IMPORTANT]
-> Use code **GLIDE26CT** at https://kube.promo/devops. It is a limited-time offer from the Linux Foundation.
+### 1. Proyek 04 — Prometheus Observability Stack
+Direktori: [`04-prometheus-observability-stack/`](./04-prometheus-observability-stack)
 
-Use code **GLIDE26CT** with the following bundles to **save upto 40%**
+Orkestrasi empat layanan pemantauan (**Prometheus**, **Grafana**, **Node Exporter**, dan **Alertmanager**) menggunakan Docker Compose pada jaringan *bridge* internal `monitor`, termasuk resolusi DNS internal antar-container, pemetaan port Grafana `3001:3000`, visualisasi *dashboard* **Node Exporter Full (ID 1860)**, serta simulasi peringatan `InstanceDown` dan pemulihan otomatis.
 
-- CKA + CKAD: [kube.promo/cka-ckad](https://kube.promo/cka-ckad)
-- CKA + CKS Bundle: [kube.promo/bundle](https://kube.promo/bundle)
-- CKA + CKAD + CKS Exam bundle: [kube.promo/k8s-bundle](https://kube.promo/k8s-bundle)
+| Orkestrasi Docker Compose (4 Container Aktif) | Dashboard Real-Time Grafana (ID 1860) |
+| :---: | :---: |
+| ![Docker Compose Aktif](./assets/screenshots/lab01-docker-compose-running.png) | ![Grafana Node Exporter Full](./assets/screenshots/lab01-grafana-node-exporter-dashboard.png) |
 
-> Checkout all the latest bundle offers at [Linux Foundation Coupon](https://github.com/techiescamp/linux-foundation-coupon) repo.
+| Deteksi Alert `InstanceDown` di Prometheus | Penerusan Alert Aktif di Alertmanager |
+| :---: | :---: |
+| ![Prometheus Alerts](./assets/screenshots/lab01-prometheus-alert-firing.png) | ![Alertmanager Active](./assets/screenshots/lab01-alertmanager-active.png) |
 
-> [!NOTE]
->⌛ Act fast—this limited-time offer won’t be around much longer!
-> You have one year of validity to appear for the certification exam after registration
+---
 
-## Real-World DevOps Projects 
+### 2. Proyek 08 — Amazon EKS Fargate App Deployment
+Direktori: [`08-fargate-app-deployment/`](./08-fargate-app-deployment)
 
-Each project listed below includes automation scripts to provision infrastructure on AWS.
-This helps you gain hands-on experience with real networking, compute, storage, IAM, Kubernetes, monitoring, and deployment workflows used in production environments.
+Penyediaan fondasi jaringan VPC Multi-AZ (`10.0.0.0/16`) berbasis Terraform (`tf-vpc`) dengan perbaikan atribut `domain = "vpc"` pada `aws_eip`, konfigurasi klaster privat Amazon EKS Fargate (`eks-fargate.yaml` & `fp-game.yaml`), serta pengujian kompilasi *Helm Chart* `game-2048` dengan anotasi **Network Load Balancer (NLB)** mode target IP.
 
-You can provision resources when practicing and destroy them after completion to avoid unnecessary costs.
+| Simulasi `terraform plan` 17 Resource VPC | Manifest Klaster Privat EKS Fargate |
+| :---: | :---: |
+| ![Terraform Plan VPC](./assets/screenshots/lab02-tf-vpc-plan-17-resources.png) | ![EKS Fargate Manifest](./assets/screenshots/lab02-eks-fargate-manifest.png) |
 
-1. [Jenkins HA Setup On AWS](https://github.com/techiescamp/devops-projects/tree/main/01-jenkins-setup)
-2. [Implementing Service Discovery Using Consul](https://github.com/techiescamp/devops-projects/tree/main/02-consul-sevice-discovery)
-3. [Deploying a Scalable Java Application on AWS](https://github.com/techiescamp/devops-projects/tree/main/03-scalable-java-app)
-4. [Deploy Prometheus Observability stack using Docker Compose](https://github.com/techiescamp/devops-projects/tree/main/04-prometheus-observability-stack)
-5. [Design and Automate AWS VPC Creation Using Terraform](https://github.com/techiescamp/devops-projects/tree/main/05-aws-vpc-design-and-automation)
-6. [AWS Client to Site VPN Setup](https://github.com/techiescamp/devops-projects/tree/main/06-aws-client-vpn-setup)
-7. [Pritunl VPN Setup](https://github.com/techiescamp/devops-projects/tree/main/07-pritunl-vpn-setup)
-8. [Fargate APP Deployment](https://github.com/techiescamp/devops-projects/tree/main/08-fargate-app-deployment)
-9. [GitHub Actions OIDC AWS Integration](https://github.com/techiescamp/devops-projects/tree/main/09-github-action-oidc-aws)
-10. [Setup AWS Route53 Private Hosted Zone](https://github.com/techiescamp/devops-projects/tree/main/10-route53-private-hosted-zone)
+**Hasil Uji Render Manifest Kubernetes (`helm template game-2048 --set namespace=game-ns`)**:
 
-> All the DevOps Real World Projects ideas and planned projects are Documented in [Real World DevOps Projects](https://devopscube.com/devops-projects/) Blog
+![Helm Template Render](./assets/screenshots/lab02-helm-template-render.png)
 
-## Practice on Real Cloud Platforms Using Free Credits
+---
 
-Utilize free cloud credits to practice these DevOps projects in a real cloud environment instead of browser-based labs.
+### 3. Proyek 09 — GitHub Actions OIDC AWS Integration
+Direktori: [`09-github-action-oidc-aws/`](./09-github-action-oidc-aws)
 
-This approach gives you practical cloud experience that is much closer to real-world DevOps engineering workflows.
+Implementasi autentikasi *keyless* CI/CD antara GitHub Actions dan AWS IAM melalui protokol **OpenID Connect (OIDC)** dan **AWS STS**, dilengkapi penarikan sidik jari SHA-1 sertifikat TLS GitHub secara dinamis, penguncian *Trust Policy* pada klaim `aud` dan `sub`, serta definisi *workflow* `.github/workflows/aws-oidc-deploy.yml`.
 
-| Cloud Platform                 | Discount / Credits                                 | Deal Page                                                                                     |
-| ------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Google Kubernetes Engine (GKE) | Get $300 Free Credits                              | [Claim $300 Free Credits](https://cloud.google.com/free)                                      |
-| AWS                            | Get $200 Free Credits                              | [Claim $200 Free Credit](https://aws.amazon.com/free/)                                        |
-| DigitalOcean                   | Get $200 Free Credits for DigitalOcean Kubernetes  | [Claim $200 Free Credit](https://www.digitalocean.com/?refcode=8223070813&ref=devopscube.com) |
-| Linode Cloud                   | Get $100 Free Credits for Linode Kubernetes Engine | [Claim $100 Free Credit](https://linode.gvw92c.net/Ao32WJ?ref=devopscube.com)                 |
-| Vultr Cloud                    | Get $250 Free Credits for Vultr Kubernetes Engine  | [Claim $250 Free Credit](https://www.vultr.com/?ref=devopscube.com)                           |
-| Azure Cloud Hosting            | Get $200 Free Credits                              | [Claim $200 Free Credit](https://azure.microsoft.com/free/)                                   |
+**Arsitektur Pertukaran Token OIDC GitHub Actions & AWS IAM**:
 
+![Arsitektur GitHub Actions OIDC AWS](./09-github-action-oidc-aws/ACTIONS-OIDC-YT-2.png)
 
-> [!NOTE]
-> Browser-based labs are great for certification preparation, quick experiments, and learning specific concepts quickly.
-> But for real-world DevOps projects, it is always better to work in actual cloud environments where you can understand infrastructure behavior, networking, IAM permissions, troubleshooting, automation, and cost optimization in a practical way.
+| Workflow GitHub Actions (`id-token: write`) | Simulasi `terraform plan` 3 Resource IAM & TLS Thumbprint |
+| :---: | :---: |
+| ![GitHub Actions OIDC Workflow](./assets/screenshots/lab03-github-actions-oidc-workflow.png) | ![Terraform Plan OIDC IAM](./assets/screenshots/lab03-oidc-terraform-plan.png) |
 
-## DevOps Project Videos
+---
 
-All the project videos will be available on Youtube. Following are the published Videos
+### 4. Proyek 10 — AWS Route 53 Private Hosted Zone
+Direktori: [`10-route53-private-hosted-zone/`](./10-route53-private-hosted-zone)
 
-1. [Jenkins HA Setup on AWS Using Autoscaling Group Using Packer, Ansible, and Terraform](https://www.youtube.com/watch?v=GLMJhF_cZ5M)
+Perancangan infrastruktur DNS internal terisolasi menggunakan **Amazon Route 53 Private Hosted Zone** (`corp.internal`) berbasis Terraform dengan asosiasi lintas VPC (`aws_route53_zone_association` berbasis `for_each`) serta pendaftaran *record* `A` (`app.corp.internal`, `db.corp.internal`) dan `CNAME` (`api.corp.internal`).
 
+**Arsitektur Resolusi DNS Privat VPC & Client-to-Site VPN**:
+
+![Arsitektur Route 53 Private Hosted Zone](./10-route53-private-hosted-zone/image.png)
+
+| Inisialisasi & Validasi Sintaks Terraform | Simulasi `terraform plan` 5 Resource DNS Privat |
+| :---: | :---: |
+| ![Route 53 Terraform Validate](./assets/screenshots/lab04-route53-validate.png) | ![Route 53 Terraform Plan](./assets/screenshots/lab04-route53-terraform-plan.png) |
+
+---
+
+### 5. Modul Generic Infra Code — Reusable AWS EC2 Terraform Module
+Direktori: [`generic-infra-code/`](./generic-infra-code)
+
+Pembedahan pola modularitas **Root Module** (`terraform/dev/ec2`) dan **Reusable Child Module** (`terraform/modules/ec2`) untuk penyediaan Amazon EC2 beserta Security Group dan distribusi lintas *subnet* berbasis operasi modulo *round-robin*, lengkap dengan pengujian *variable scoping* dan audit konfigurasi VPC.
+
+| Inisialisasi Modul Lokal & `terraform validate` | Simulasi `terraform plan` EC2 & Security Group |
+| :---: | :---: |
+| ![EC2 Module Init Validate](./assets/screenshots/lab05-ec2-module-init-validate.png) | ![EC2 Module Terraform Plan](./assets/screenshots/lab05-ec2-module-terraform-plan.png) |
+
+---
+
+### 6. Modul Platform Tools — Golden AWS AMI Pipeline (Packer & Ansible)
+Direktori: [`platform-tools/`](./platform-tools)
+
+Otomasi pembangunan *immutable Golden AWS AMI* untuk layanan **Grafana**, **Sonatype Nexus Repository Manager 3**, dan **Prometheus** menggunakan **HashiCorp Packer HCL2** dan **Ansible Provisioner**, termasuk remediasi deklarasi `required_plugins` (`amazon v1.8.4` & `ansible v1.1.6`), perbaikan referensi *source* dan ekstensi *playbook*, serta validasi seluruh template melalui Docker.
+
+| Validasi `nexus.pkr.hcl` & `grafana.pkr.hcl` | Validasi `vm.pkr.hcl` Prometheus & Consul SD |
+| :---: | :---: |
+| ![Packer Nexus Grafana Valid](./assets/screenshots/lab06-packer-nexus-grafana-valid.png) | ![Packer Prometheus Valid](./assets/screenshots/lab06-packer-prometheus-valid.png) |
+
+---
+
+## Daftar Direktori Proyek Lengkap
+
+1. [`01-jenkins-setup`](./01-jenkins-setup) — Jenkins HA Setup on AWS
+2. [`02-consul-sevice-discovery`](./02-consul-sevice-discovery) — Service Discovery Using Consul
+3. [`03-scalable-java-app`](./03-scalable-java-app) — Scalable Java Application on AWS
+4. [`04-prometheus-observability-stack`](./04-prometheus-observability-stack) — Prometheus Observability Stack (Docker Compose & Terraform)
+5. [`05-aws-vpc-design-and-automation`](./05-aws-vpc-design-and-automation) — AWS VPC Design and Automation
+6. [`06-aws-client-vpn-setup`](./06-aws-client-vpn-setup) — AWS Client to Site VPN Setup
+7. [`07-pritunl-vpn-setup`](./07-pritunl-vpn-setup) — Pritunl VPN Setup
+8. [`08-fargate-app-deployment`](./08-fargate-app-deployment) — Amazon EKS Fargate App Deployment (Terraform, eksctl & Helm)
+9. [`09-github-action-oidc-aws`](./09-github-action-oidc-aws) — GitHub Actions OIDC AWS Integration
+10. [`10-route53-private-hosted-zone`](./10-route53-private-hosted-zone) — AWS Route 53 Private Hosted Zone
+11. [`generic-infra-code`](./generic-infra-code) — Reusable AWS EC2 Terraform Module
+12. [`platform-tools`](./platform-tools) — Golden AWS AMI Pipeline (Packer & Ansible)
+13. [`Dokumen_Laporan_Praktikum_DevOps`](./Dokumen_Laporan_Praktikum_DevOps) — Dokumen Laporan Praktikum Lengkap (`.docx`, `.pdf`, `.dotx`)
